@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flyrank-junaid-ahamed.vercel.app/sitemap.xml
+Sitemap: https://flyrank.junaidahamed.cv/sitemap.xml
