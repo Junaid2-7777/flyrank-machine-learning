@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="chart" role="img" aria-label="Page counts by archetype, each of which maps to one editorial action" viewBox="0 0 640 420" width="100%">
+<style>
+  .chart { color: var(--text, #1a1a1a); }
+  .chart text { fill: currentColor; font-family: "Source Serif 4", Georgia, serif; }
+  .axis, .grid { stroke: var(--rule, #e2e0d8); }
+  .axis { fill: none; }
+  .rf { fill: var(--accent, #3b4cca); }
+  .bl { fill: var(--bar-baseline, #b7b4ac); }
+  .zero { fill: var(--muted, #5c5a55); }
+  @media (prefers-color-scheme: dark) {
+    .chart {
+      color: var(--text, #e8e6e1);
+      --accent: #9aa6ff;
+      --rule: #3a3934;
+      --bar-baseline: #8d8a82;
+      --muted: #b1aea6;
+    }
+  }
+</style>
+
+<text x="238" y="42" text-anchor="end" font-size="12">NEW_OR_UNCLEAR</text>
+<text x="238" y="58" text-anchor="end" font-size="11">Manual triage</text>
+<rect class="rf" x="250" y="32" width="0.0" height="22"/>
+<text x="258.0" y="48" font-size="12">2</text>
+<text x="238" y="90" text-anchor="end" font-size="12">LOW_SIGNAL</text>
+<text x="238" y="106" text-anchor="end" font-size="11">No action</text>
+<rect class="rf" x="250" y="80" width="0.6" height="22"/>
+<text x="258.6" y="96" font-size="12">25</text>
+<text x="238" y="138" text-anchor="end" font-size="12">CONTENT_AGING</text>
+<text x="238" y="154" text-anchor="end" font-size="11">Refresh next cycle</text>
+<rect class="rf" x="250" y="128" width="2.5" height="22"/>
+<text x="260.5" y="144" font-size="12">109</text>
+<text x="238" y="186" text-anchor="end" font-size="12">SNIPPET_OPTIMIZATION</text>
+<text x="238" y="202" text-anchor="end" font-size="11">Snippet fix</text>
+<rect class="rf" x="250" y="176" width="41.8" height="22"/>
+<text x="299.8" y="192" font-size="12">1,796</text>
+<text x="238" y="234" text-anchor="end" font-size="12">UNDEREXPOSED_DECLINE</text>
+<text x="238" y="250" text-anchor="end" font-size="11">Deprioritise</text>
+<rect class="rf" x="250" y="224" width="164.8" height="22"/>
+<text x="422.8" y="240" font-size="12">7,079</text>
+<text x="238" y="282" text-anchor="end" font-size="12">HIGH_LEVERAGE_REFRESH</text>
+<text x="238" y="298" text-anchor="end" font-size="11">Refresh content</text>
+<rect class="rf" x="250" y="272" width="310.4" height="22"/>
+<text x="568.4" y="288" font-size="12">13,336</text>
+<text x="238" y="330" text-anchor="end" font-size="12">STABLE_HIGH_PERFORMER</text>
+<text x="238" y="346" text-anchor="end" font-size="11">Protect</text>
+<rect class="rf" x="250" y="320" width="350.0" height="22"/>
+<text x="608.0" y="336" font-size="12">15,038</text>
+<text x="250" y="400" font-size="12">Pages in the March 2026 slice</text>
+</svg>

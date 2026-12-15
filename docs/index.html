@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking Pages for Content Refresh | Junaid Ahamed</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://flyrank-junaid-ahamed.vercel.app/">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="author" href="https://www.junaidahamed.cv/">
+  <meta name="author" content="Junaid Ahamed">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Junaid Ahamed’s FlyRank study tests how well a model and a baseline flag pages for editorial review across 37,385 pseudonymized pages.">
+  <meta property="og:site_name" content="Junaid Ahamed">
+  <meta property="og:image:alt" content="Ranking Pages for Content Refresh by Junaid Ahamed">
+  <meta property="og:title" content="Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation">
+  <meta property="og:description" content="Junaid Ahamed’s FlyRank study tests how well a model and a baseline flag pages for editorial review across 37,385 pseudonymized pages.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://flyrank-junaid-ahamed.vercel.app/">
+  <meta property="og:image" content="https://flyrank-junaid-ahamed.vercel.app/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation">
+  <meta name="twitter:description" content="Junaid Ahamed’s FlyRank study tests how well a model and a baseline flag pages for editorial review across 37,385 pseudonymized pages.">
+  <meta name="twitter:image" content="https://flyrank-junaid-ahamed.vercel.app/assets/og-card.png">
+  <meta name="citation_title" content="Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation">
+  <meta name="citation_author" content="Junaid Ahamed">
+  <meta name="citation_publication_date" content="2026/10/05">
+  <meta name="citation_online_date" content="2026/10/05">
+  <meta name="citation_abstract_html_url" content="https://flyrank-junaid-ahamed.vercel.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation",
+    "@id": "https://flyrank-junaid-ahamed.vercel.app/#article",
+    "mainEntityOfPage": "https://flyrank-junaid-ahamed.vercel.app/",
+    "author": { "@type": "Person", "@id": "https://www.junaidahamed.cv/#person", "name": "Junaid Ahamed", "url": "https://www.junaidahamed.cv/" },
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "datePublished": "2026-10-05",
+    "dateModified": "2026-10-05",
+    "url": "https://flyrank-junaid-ahamed.vercel.app/",
+    "image": "https://flyrank-junaid-ahamed.vercel.app/assets/og-card.png",
+    "description": "Junaid Ahamed’s FlyRank study tests how well a model and a baseline flag pages for editorial review across 37,385 pseudonymized pages."
+  }
+  </script>
+  <style>
+    /* Typography: self-hosted Source Serif 4 (body) and Inter (UI, TOC).
+       Both are SIL Open Font License 1.1 — see docs/assets/fonts/LICENSE-*.txt.
+       Metadata and code use the system monospace stack. */
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+    }
+
+    :root {
+      --text: #1a1a1a;
+      --bg: #faf9f6;
+      --muted: #5c5a55;
+      --accent: #3b4cca;
+      --rule: #e2e0d8;
+      --sidenote: #5c5a55;
+      --callout-bg: #f4f3ee;
+      --focus: #3b4cca;
+      --bar-baseline: #b7b4ac;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 4rem;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 0.5rem;
+      top: 0.5rem;
+      z-index: 5;
+      background: var(--bg);
+      padding: 0.35rem 0.6rem;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      margin: 0 0 1.25rem;
+      padding: 0.45rem 0;
+    }
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .toc a.is-active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    article {
+      max-width: 66ch;
+      margin: 0 auto;
+    }
+
+    .masthead { margin-bottom: 2rem; }
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.22;
+      font-weight: 600;
+      margin: 0 0 1rem;
+      letter-spacing: -0.01em;
+    }
+    .byline {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .affiliation {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0.6rem;
+    }
+    .github-link {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.85rem;
+      margin: 0 0 0.45rem;
+    }
+    .metadata {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+    .masthead hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      line-height: 1.3;
+      font-weight: 600;
+      margin: 2.75rem 0 0.85rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 1.6rem 0 0.4rem;
+    }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.15em; overflow-wrap: anywhere; word-break: break-word; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    code, .bib, .metadata {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    code {
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+    }
+
+    .abstract { margin: 1.75rem 0 1.5rem; }
+    .abstract-label {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.4rem;
+    }
+    .abstract-body p { margin: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.1rem 0 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    thead th {
+      font-family: Inter, system-ui, sans-serif;
+      font-variant: small-caps;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      border-top: 1px solid var(--text);
+      border-bottom: 1px solid var(--text);
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    figure {
+      margin: 2.25rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      background: transparent;
+    }
+    figcaption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      text-align: left;
+      line-height: 1.45;
+    }
+    .fig-full {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-left: 0.35rem;
+    }
+
+    ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+
+    .sidenote {
+      display: block;
+      margin: 0.65rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--rule);
+      color: var(--sidenote);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .sn-ref {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.72rem;
+      text-decoration: none;
+      margin-left: 0.1rem;
+      vertical-align: super;
+    }
+
+    .cite { margin-top: 2.75rem; padding-top: 0.25rem; }
+    .cite h2 { margin-top: 0; }
+    .cite-apa { font-size: 0.95rem; }
+    .bib {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      background: var(--callout-bg);
+      padding: 0.75rem 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 0.5rem 0 0;
+    }
+    .copy-bib {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 0.3rem 0.65rem;
+      cursor: pointer;
+    }
+    .copy-status {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 1.2em;
+      margin: 0.35rem 0 0;
+    }
+
+    footer.colophon {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.92rem;
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        display: grid;
+        grid-template-columns: 10.5rem minmax(0, 66ch);
+        column-gap: 1.75rem;
+        justify-content: center;
+        align-items: start;
+        padding: 1.75rem 1.5rem 4.5rem;
+      }
+      .skip { grid-column: 1 / -1; }
+      .toc {
+        grid-column: 1;
+        top: 1.5rem;
+        margin: 0;
+        padding: 0;
+      }
+      main {
+        grid-column: 2;
+        min-width: 0;
+      }
+      .toc ol {
+        display: block;
+        overflow: visible;
+        white-space: normal;
+      }
+      .toc li { margin: 0 0 0.4rem; }
+      article { margin: 0; max-width: 66ch; }
+      .abstract {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        column-gap: 1.25rem;
+        align-items: baseline;
+      }
+      .abstract-label { margin: 0; }
+    }
+
+    @media (min-width: 1080px) {
+      body {
+        grid-template-columns: 11rem minmax(0, 66ch) 14.5rem;
+        column-gap: 2rem;
+      }
+      article { position: relative; }
+      .sidenote {
+        position: absolute;
+        width: 13.5rem;
+        left: calc(100% + 2rem);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      html, body { overflow-x: clip; }
+      body { font-size: 16px; }
+      h1 { font-size: 1.45rem; }
+      .toc, .toc ol { max-width: 100%; }
+      table { font-size: 0.82rem; }
+      th, td { padding: 0.4rem 0.25rem; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e8e6e1;
+        --bg: #141413;
+        --muted: #b1aea6;
+        --sidenote: #b1aea6;
+        --accent: #9aa6ff;
+        --rule: #3a3934;
+        --callout-bg: #1d1d1b;
+        --focus: #9aa6ff;
+        --bar-baseline: #8d8a82;
+      }
+    }
+
+    @media print {
+      :root {
+        --text: #000;
+        --bg: #fff;
+        --muted: #333;
+        --sidenote: #333;
+        --accent: #000;
+        --rule: #999;
+        --callout-bg: transparent;
+        --bar-baseline: #666;
+      }
+      body {
+        display: block;
+        background: #fff;
+        color: #000;
+        font-size: 11pt;
+        padding: 0;
+        max-width: none;
+      }
+      .toc, .skip, .github-link, .fig-full, .copy-bib, .copy-status { display: none; }
+      td code, th code { overflow-wrap: normal; word-break: normal; }
+      article { max-width: none; }
+      a { color: #000; text-decoration: none; }
+      .bib { background: transparent; }
+      .sidenote {
+        position: static;
+        width: auto;
+        left: auto;
+        border-left: 2px solid #000;
+        color: #000;
+        margin: 0.4rem 0 0.8rem;
+        padding-left: 0.5rem;
+      }
+      h2, h3 { page-break-after: avoid; }
+      figure, table, .cite { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to paper</a>
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#introduction">1. Introduction</a></li>
+      <li><a href="#related">2. Related work</a></li>
+      <li><a href="#data">3. Data</a></li>
+      <li><a href="#methodology">4. Methodology</a></li>
+      <li><a href="#results">5. Results</a></li>
+      <li><a href="#limitations">6. Limitations</a></li>
+      <li><a href="#playbook">7. Playbook</a></li>
+      <li><a href="#next">8. What I would do next</a></li>
+      <li><a href="#reproducibility">9. Reproducibility</a></li>
+      <li><a href="#appendix">Appendix</a></li>
+      <li><a href="#acknowledgments">Acknowledgments</a></li>
+    </ol>
+  </nav>
+
+  <main>
+  <article>
+    <header class="masthead">
+      <h1>Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation</h1>
+      <p class="byline"><a rel="author" href="https://www.junaidahamed.cv/">Junaid Ahamed</a></p>
+      <p class="affiliation">FlyRank ML Internship · October 2026</p>
+      <p class="github-link"><a href="https://github.com/Junaid2-7777/flyrank-machine-learning">View paper source on GitHub</a></p>
+      <p class="metadata" id="reading-meta">14 min read · 3,261 words · 5 October 2026</p>
+      <hr>
+    </header>
+
+    <div class="abstract" id="abstract" role="doc-abstract">
+      <p class="abstract-label">Abstract</p>
+      <div class="abstract-body">
+        <p>Editors can refresh only a short list of pages in a week, and they need an order for that list when impressions are falling. I ranked 37,385 pseudonymized pages from a March 2026 slice of the FlyRank internship warehouse, with a random forest on four features and a CTR-headroom rule as the baseline. The label is a drop of more than 20% from the prior 30 days to the most recent 30 days, and the traffic features are measured inside that recent window, so the score flags pages that are already declining. On the saved leave-one-client-out audit, Precision@50 is <strong>0.26 ± 0.24</strong> (about 12.9 declining pages in a list of 50, against about 10.5 at the 0.21 base rate). A refit of the 28 client folds put the gap over the baseline at 0.08, with a bootstrap 95% interval of 0.03 to 0.14, and seven folds still score 0.</p>
+      </div>
+    </div>
+
+    <section id="introduction">
+      <h2>1. Introduction</h2>
+      <p>A content team can refresh only so many URLs in a week. When impressions fall, the question is which pages to open first. A model can look accurate on average and still fill the top of the queue with the wrong URLs.</p>
+      <p>I studied that ordering on page-level Google Search Console aggregates from FlyRank clients, joined to content metadata. Clients and URLs are pseudonymized. A false positive spends editor time. A miss leaves a high-impression URL out of the week's work.</p>
+      <p>What follows is the leakage audit, the rule I compared against, the client-level checks, and a playbook I have not tested against later traffic.</p>
+    </section>
+
+    <section id="related">
+      <h2>2. Related work</h2>
+      <p>Two lines of work sit behind this page. The first is target leakage. Kaufman, Rosset, Perlich, and Stitelman describe leakage as the use of information about the target that would not legitimately be available for the decision you claim to support, and they tell the modeler to check each column against that decision <a href="#ref-kaufman">[1]</a>. That check is what removed <code>log_imp_prev30</code>.</p>
+      <p>The second is how to score a ranked list. Precision at k is the share of relevant items in the first k positions. Manning, Raghavan, and Schütze present it for a reader who only looks at the top of a list, and they note that it is unstable when the lists being averaged contain different numbers of relevant items <a href="#ref-manning">[2]</a>. Järvelin and Kekäläinen argue that a single cutoff ignores how gains are arranged down the list, which is why they introduced cumulated gain <a href="#ref-jarvelin">[3]</a>. I still use Precision@50, because the decision is a short review queue, and I report it separately for each evaluation list.</p>
+      <p>On the editorial side, Google's Search Central guidance asks publishers to write helpful pages for people, and it treats large additions or removals made mainly to look fresh as a warning sign <a href="#ref-helpful">[4]</a>. A crawling note makes a narrower point: update a page when the page needs an update, and a trivial edit with a new date does not add ranking value <a href="#ref-crawl">[5]</a>. I use those documents as the practice context. The score here is about which pages already show a drop in impressions.</p>
+    </section>
+
+    <section id="data">
+      <h2>3. Data</h2>
+      <p>The rows come from the Hugging Face dataset <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse"><code>FlyRank/internship-warehouse</code></a>, tables <code>fact_content_daily_performance</code> and <code>dim_content</code>. I used the March 2026 partition, with January and February read only to fill the earlier impression window. The numbers in this page are from that warehouse slice. They are not from the small CSV supplied with the original internship materials.</p>
+      <p>For the March slice the recent window is 2 March through 31 March 2026. The prior window is 31 January through 1 March 2026.<a class="sn-ref" href="#sn-windows" id="ref-windows"><sup>1</sup></a><span class="sidenote" id="sn-windows">1. The query keeps a recent-window day when <code>report_date &gt; 31 March 2026 minus 30 days</code>, and a prior-window day when <code>report_date &gt; 31 March 2026 minus 60 days</code> and <code>report_date &lt;= 31 March 2026 minus 30 days</code>.</span> <code>imp_last30</code>, <code>avg_pos_last30</code>, and <code>ctr_last30</code> are computed on the recent window. The label compares the recent window with the prior window. <code>content_age_days</code> is the page's age on 31 March 2026 and does not use impressions. The traffic features therefore sit inside the label's recent leg. This is a nowcast of pages whose impressions are already down, with the window ending on 31 March 2026.</p>
+      <p>After those windows I kept 37,385 pages. A page stays in only if it has recent impressions, <code>gsc_data_available</code> is true on every daily row loaded for it through 31 March 2026, <code>content_created_date</code> is on or before that day, and the page is at least 90 days old. The slice base rate of the decline label is 0.21. I did not use <code>fact_content_daily_performance_sample</code>. That table is the June 2026 partition. The data-contract notebook counts it (11,694,072 rows) and leaves it unused, because June is the panel's last month and the natural outcome window of a past-to-future label.</p>
+      <p>Every row uses a hashed client id and a hashed content id. This page has no client names, live URLs, or search queries.</p>
+    </section>
+
+    <section id="methodology">
+      <h2>4. Methodology</h2>
+      <h3>Label and features</h3>
+      <p>A page is labeled declining when prior-window impressions are positive and recent impressions fell by more than 20%: <code>(imp_last30 − imp_prev30) / imp_prev30 &lt; −0.20</code>. The forest sees four columns: <code>imp_last30</code>, <code>avg_pos_last30</code>, <code>ctr_last30</code>, and <code>content_age_days</code>. CTR is clicks divided by impressions in the recent window, times 100, so a value of 0.76 means 0.76%.</p>
+      <h3>The leakage audit</h3>
+      <p>On the six-client holdout, a forest that still included <code>log_imp_prev30</code> scored Precision@50 of 1.00. Every page in that top 50 carried the decline label. The column is <code>log(1 + imp_prev30)</code>, a monotone transform of the prior-window impressions. Those prior impressions enter the label, and <code>imp_last30</code> was already a feature, so the two impression columns were enough to rebuild the comparison. I had already kept <code>trend_pct</code> and <code>trend_direction</code> out of the features for the same reason. I dropped <code>log_imp_prev30</code> and fit the holdout again. On the audit re-run, Precision@50 was 0.38.</p>
+      <h3>Baseline</h3>
+      <p>The baseline ranks pages by 90-day impressions, times how far recent CTR sits below the median CTR of the page's position tier (floored at zero), times a tier weight. The weights are 1 for positions 1–3, 0.9 for 4–10, 0.85 for 11–20, 0.7 for 21–50, 0.5 deeper than that, and 0 when position is missing. I score it with the same Precision@50 rule as the forest.</p>
+      <h3>Validation</h3>
+      <p>I used three checks. A single holdout keeps about 20% of clients out of training (6 of 28, seed 42) and ranks the pooled holdout pages. Leave-one-client-out trains on the other 27 clients and ranks inside the held-out client. The time check fits on the February window, ending 28 February 2026, and ranks every March page. The model is a random forest with balanced subsample weights, depth 10, 200 trees, at least 25 samples per leaf, and <code>random_state=42</code>.</p>
+      <h3>What I tried</h3>
+      <p>I chose the forest because the model notebook treats position and CTR as an interaction a linear score can miss, and because the forest gives permutation importance on the holdout. Depth 10 was fixed in that code. I did not find a search over depth. On the same client holdout, the executed model table also records logistic regression at Precision@50 of 0.36, next to 0.34 for the forest. Gradient boosting was written to train only if the forest beat logistic regression by at least 0.03 on that split. The saved flag says it did not run. The 0.34 and the audit's 0.38 are different executions of the forest. The results table uses the audit.</p>
+    </section>
+
+    <section id="results">
+      <h2>5. Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Check</th><th class="num">Precision@50</th><th>How the list was cut</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Leave-one-client-out</td><td class="num">0.26 ± 0.24</td><td>Mean and population standard deviation across 28 clients. Ranked inside each client. Seven folds at 0.</td></tr>
+            <tr><td>Single holdout</td><td class="num">0.38</td><td>Top 50 of the six held-out clients, pooled. Baseline on the same pages: 0.24.</td></tr>
+            <tr><td>February to March</td><td class="num">0.44</td><td>Train on February, top 50 of all March pages. Baseline on that ranking: 0.34.</td></tr>
+            <tr><td>Baseline, full March slice</td><td class="num">0.34</td><td>Rule ranked on every in-scope page.</td></tr>
+            <tr><td>Baseline, leave-one-client-out</td><td class="num">0.17</td><td>Mean across the same 28 client folds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A forest trained and scored on the full March slice reaches Precision@50 of 0.92. I use that only as a check that the model can fit this slice.</p>
+      <p>The three model numbers are different lists.<a class="sn-ref" href="#sn-k" id="ref-k"><sup>2</sup></a><span class="sidenote" id="sn-k">2. The scoring function averages the label over the first min(50, n) rows. When a client has fewer than 50 pages, both scores are the client's own decline rate, so they match.</span> Leave-one-client-out cuts the top 50 inside one client. The holdout cuts the top 50 of six clients pooled together. The February-to-March check cuts the top 50 of all 37,385 March pages. I report them separately.</p>
+
+      <figure id="fig-1">
+        <img src="assets/model_vs_baseline.svg" width="640" height="380" alt="Grouped bars of Precision at 50 for the random forest and the CTR-headroom baseline on leave-one-client-out, the single holdout, and the February-to-March check, with a dashed line at the 0.21 base rate">
+        <figcaption>Figure 1. Saved audit receipt. The bars are those recorded means, not the refit below. The dashed line is the slice base rate, 0.21. <a class="fig-full" href="assets/model_vs_baseline.svg">Full size<span class="sr"> of Figure 1</span></a></figcaption>
+      </figure>
+
+      <p>The abstract's 0.26 ± 0.24 is that leave-one-client-out row: the mean across 28 client folds, with the population standard deviation. At the base rate of 0.21, about 10.5 pages in a list of 50 are declining. The saved mean of 0.26 corresponds to about 12.9. The baseline's leave-one-client-out mean, 0.17, is below the base rate.</p>
+      <p>The audit file stores the two means and not the 28 pairs, so I refit the same loop. The refit mean was 0.25 for the forest and 0.17 for the baseline, against 0.26 and 0.17 on the receipt, so I left the headline on the receipt. On the refit the mean gap was 0.08. A percentile bootstrap of that gap, 10,000 resamples of the 28 clients with seed 42, gave a 95% interval of 0.03 to 0.14, which stays above zero. The forest was higher on 11 of the 13 clients where the scores differed (Wilcoxon signed-rank p = 0.006).</p>
+      <p>The February slice has 26 clients and the March slice has 28. Twenty-four clients appear in both, and 33,802 of the 37,385 March pages (90%) also appear in February. The check asks whether a score fit in February still ranks March declines among pages I have mostly already seen. It is a stability check on this panel. I did not score the sealed June partition, so there is no final test on the panel's last month.</p>
+
+      <h3>The seven folds at zero</h3>
+      <p>The receipt records seven client folds at 0 and does not store the rows. On the refit, six of those folds have between 1 and 7 pages and no declining page. With fewer than 50 pages, Precision@50 is the decline rate of the whole client, so a client with no declines scores 0 whichever way the pages are ordered. The seventh fold has 63 pages and one declining page. The forest's top 50 missed it. The baseline's top 50 included it (Precision@50 of 0.02). Thirteen clients have 50 pages or fewer, and on every one of those folds the two scores tie.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Seven refit folds with forest Precision@50 of 0</caption>
+          <thead>
+            <tr>
+              <th class="num">Pages</th>
+              <th class="num">Declining pages</th>
+              <th class="num">Median recent impressions</th>
+              <th class="num">Forest</th>
+              <th class="num">Baseline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">0</td><td class="num">221</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">3</td><td class="num">0</td><td class="num">529</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">4</td><td class="num">0</td><td class="num">819</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">5</td><td class="num">0</td><td class="num">2,339</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">6</td><td class="num">0</td><td class="num">149</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">7</td><td class="num">0</td><td class="num">348</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="num">63</td><td class="num">1</td><td class="num">1,761</td><td class="num">0</td><td class="num">0.02</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure id="fig-2">
+        <img src="assets/loo_client_strip.svg" width="640" height="300" alt="Strip plot of Precision at 50 for 28 client folds, seven of them at zero, with a dashed line at the saved mean of 0.26">
+        <figcaption>Figure 2. Precision@50 on the refit, one point per client, ordered from low to high. Grey points are the seven zeros. The dashed line is the saved audit mean, 0.26. <a class="fig-full" href="assets/loo_client_strip.svg">Full size<span class="sr"> of Figure 2</span></a></figcaption>
+      </figure>
+    </section>
+
+    <section id="limitations">
+      <h2>6. Limitations</h2>
+      <ol>
+        <li>The traffic features use the same days as the recent leg of the label. The score describes a decline that is already in the window. I did not test a later outcome.</li>
+        <li>The leave-one-client-out mean hides a wide client spread, including seven folds at 0. Section 5 shows what those folds contain on the refit.</li>
+        <li>The label is impression momentum in Search Console. I do not observe traffic after a refresh.</li>
+        <li>The February-to-March check mostly reuses this panel's pages. June 2026 was left sealed, so the last month of the panel is untested.</li>
+        <li>Precision@50 from the client folds, the six-client pool, and the full March ranking are different lists. The paired interval in Section 5 is from a refit that did not reproduce the saved means exactly.</li>
+        <li>The playbook in the next section was not checked against later outcomes.</li>
+      </ol>
+    </section>
+
+    <section id="playbook">
+      <h2>7. An unvalidated playbook</h2>
+      <p>This section is a proposal for turning a rank into an editorial verb. I did not test whether following the verb changes later impressions. The rules below are the ones in the playbook notebook. The forest orders pages. A person still decides.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Archetype</th><th>Rule, in short</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>HIGH_LEVERAGE_REFRESH</code></td><td>Page-one or striking tier, CTR below the tier median. One branch also requires 90-day impressions at or above the 75th percentile.</td><td>Refresh content</td></tr>
+            <tr><td><code>SNIPPET_OPTIMIZATION</code></td><td>Top-three tier, CTR below the tier median. The high-exposure branch also requires the 75th percentile.</td><td>CTR/snippet fix, not a rewrite</td></tr>
+            <tr><td><code>UNDEREXPOSED_DECLINE</code></td><td>Deep or positions 21–50. The narrow branch also requires a decline and below-median exposure.</td><td>Deprioritise this cycle</td></tr>
+            <tr><td><code>STABLE_HIGH_PERFORMER</code></td><td>Top-three, or page-one/striking, with CTR at or above the tier median.</td><td>Protect</td></tr>
+            <tr><td><code>CONTENT_AGING</code></td><td>High exposure, age over 365 days, CTR within 0.05 of the tier median.</td><td>Refresh on the next cycle</td></tr>
+            <tr><td><code>NEW_OR_UNCLEAR</code></td><td>Missing position, or a new or flat trend.</td><td>Manual triage</td></tr>
+            <tr><td><code>LOW_SIGNAL</code></td><td>90-day impressions under 100.</td><td>No action</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each archetype carries one reason code from this list: <code>HIGH_LEVERAGE_REFRESH</code>, <code>SNIPPET_CTR_HEADROOM</code>, <code>UNDEREXPOSED_DECLINE</code>, <code>STABLE_PERFORMER_PROTECT</code>, <code>CONTENT_AGING_CYCLE</code>, <code>MANUAL_TRIAGE_UNCLEAR</code>, <code>BELOW_EXPOSURE_FLOOR</code>, <code>INSUFFICIENT_DATA</code>. The proposal's review rules are: look at the top five pages of each client before a refresh, triage <code>NEW_OR_UNCLEAR</code> and <code>LOW_SIGNAL</code> by hand, still look at any page with at least 50,000 impressions over 90 days, and let the editor override the rank.</p>
+      <p>One March page, <code>content_7bf497ea6afc9f34</code>, shows the path. Recent impressions were 734, average position 7.50, CTR 0, age 244 days, and 90-day impressions 2,758. The prior window had 1,234 impressions, a drop of about 40%, so the label is declining. A forest fit on the full March slice, the same kind of fit as the 0.92 check, scored it 0.581. CTR is below the page-one median (0.21). The rules mark it <code>HIGH_LEVERAGE_REFRESH</code>, reason code <code>HIGH_LEVERAGE_REFRESH</code>, action "Refresh content". Its 90-day impressions sit under the slice 75th percentile (12,168), so it takes the broader branch of that rule. This score is from the full-slice fit, not from a client held out of training.</p>
+
+      <figure id="fig-3">
+        <img src="assets/archetype_mix.svg" width="640" height="420" alt="Horizontal bars of page counts for seven archetypes, each labeled with its editorial action">
+        <figcaption>Figure 3. Archetype mix on the March slice (37,385 pages). Each archetype maps to one action, and the action counts match these bars, so this chart replaces a separate action chart. <a class="fig-full" href="assets/archetype_mix.svg">Full size<span class="sr"> of Figure 3</span></a></figcaption>
+      </figure>
+    </section>
+
+    <section id="next">
+      <h2>8. What I would do next</h2>
+      <p>I would move the features off the label's recent window, so the score is aimed at a later decline. I would save the per-client Precision@50 pairs with the audit receipt. This refit did not match the saved means, and the interval should be recomputed from the original folds if those scores can be recovered. I would keep June sealed until that split is clean, and then use it once. I would compare tree depth, and logistic regression, on the client folds. I did neither. I would not treat the playbook verbs as measured until I can see what happened to pages after a refresh.</p>
+    </section>
+
+    <section id="reproducibility">
+      <h2>9. Reproducibility</h2>
+      <p>The original analysis notebooks and metric receipts were checked against commit <code>671937d7bd73071f388c5c0f82e0d7fb41caa1e5</code>. The paired-comparison script was added after that commit. This publication contains the paper and its figures. The notebook names below refer to the original analysis repository. Reproducing the analysis requires access to the FlyRank warehouse.</p>
+      <p>The original notebook sequence was research question, task framing, data contract, feature leakage check, signal audit, baseline, model, leakage audit, playbook, then the capstone mirror. The original metric files were <code>work/outputs/baseline_metrics.json</code>, <code>w05_model_metrics.json</code>, <code>w06_audit_metrics.json</code>, and <code>w07_playbook_metrics.json</code>. The refit is <code>python work/scripts/loo_paired_comparison.py</code>, which writes <code>work/outputs/loo_paired_comparison.json</code>. I ran that refit with scikit-learn 1.9.1. Figures are rebuilt with <code>python work/scripts/build_paper_figures.py</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name on this page</th><th>Notebook</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data contract</td><td><code>w03_data_contract.ipynb</code></td></tr>
+            <tr><td>Baseline</td><td><code>w04_baseline_score.ipynb</code></td></tr>
+            <tr><td>Model</td><td><code>w05_model.ipynb</code></td></tr>
+            <tr><td>Leakage audit</td><td><code>w06_validation_audit.ipynb</code></td></tr>
+            <tr><td>Playbook</td><td><code>w07_action_playbook.ipynb</code></td></tr>
+            <tr><td>Paper mirror</td><td><code>capstone.ipynb</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The code is under the MIT license in <code>LICENSE</code>. The text of this page and the figures are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Neither license covers the underlying dataset, which is excluded from this publication.</p>
+    </section>
+
+    <section id="appendix">
+      <h2>Appendix: unrounded figures</h2>
+      <p>Prose above uses two decimals. Three decimals, and the refit, are here. The original JSON files contain the full values.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Quantity</th><th class="num">Value</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Leave-one-client-out mean</td><td class="num">0.258</td><td>Audit receipt</td></tr>
+            <tr><td>Leave-one-client-out standard deviation</td><td class="num">0.237</td><td>Audit receipt, population sd</td></tr>
+            <tr><td>Baseline leave-one-client-out mean</td><td class="num">0.173</td><td>Audit receipt</td></tr>
+            <tr><td>Base rate</td><td class="num">0.210</td><td>March slice</td></tr>
+            <tr><td>Declines per 50 at the base rate</td><td class="num">10.490</td><td>Unrounded base rate × 50</td></tr>
+            <tr><td>Declines per 50 at the saved mean</td><td class="num">12.922</td><td>Unrounded leave-one-client-out mean × 50</td></tr>
+            <tr><td>Refit forest mean</td><td class="num">0.253</td><td>Paired-comparison file</td></tr>
+            <tr><td>Refit forest standard deviation</td><td class="num">0.230</td><td>Paired-comparison file</td></tr>
+            <tr><td>Refit baseline mean</td><td class="num">0.174</td><td>Paired-comparison file</td></tr>
+            <tr><td>Refit mean gap</td><td class="num">0.079</td><td>Forest minus baseline</td></tr>
+            <tr><td>Bootstrap 95% interval</td><td class="num">0.028 to 0.144</td><td>10,000 resamples, seed 42</td></tr>
+            <tr><td>Wilcoxon p-value</td><td class="num">0.006</td><td>13 untied clients</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cite" aria-labelledby="cite-heading">
+      <h2 id="cite-heading">How to cite</h2>
+      <p class="cite-apa">Junaid A. (2026). <em>Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation.</em> FlyRank ML Internship.</p>
+      <button type="button" class="copy-bib" id="copy-bibtex">Copy BibTeX</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <pre class="bib" id="bibtex">@misc{junaid2026ranking,
+  author       = {Ahamed, Junaid},
+  title        = {Ranking Pages for Content Refresh: Leakage Audit and Grouped Validation},
+  year         = {2026},
+  howpublished = {FlyRank ML Internship},
+  url          = {https://flyrank-junaid-ahamed.vercel.app/}
+}</pre>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol>
+        <li id="ref-kaufman">Kaufman, S., Rosset, S., Perlich, C., &amp; Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. <em>ACM Transactions on Knowledge Discovery from Data, 6</em>(4), Article 15. <a href="https://doi.org/10.1145/2382577.2382579">https://doi.org/10.1145/2382577.2382579</a></li>
+        <li id="ref-manning">Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008). <em>Introduction to information retrieval.</em> Cambridge University Press. <a href="https://nlp.stanford.edu/IR-book/">https://nlp.stanford.edu/IR-book/</a></li>
+        <li id="ref-jarvelin">Järvelin, K., &amp; Kekäläinen, J. (2002). Cumulated gain-based evaluation of IR techniques. <em>ACM Transactions on Information Systems, 20</em>(4), 422–446. <a href="https://doi.org/10.1145/582415.582418">https://doi.org/10.1145/582415.582418</a></li>
+        <li id="ref-helpful">Google. (n.d.). <em>Creating helpful, reliable, people-first content.</em> Google Search Central. <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">https://developers.google.com/search/docs/fundamentals/creating-helpful-content</a></li>
+        <li id="ref-crawl">Google. (n.d.). <em>Myths and facts about crawling.</em> Google Crawling Infrastructure. <a href="https://developers.google.com/crawling/docs/myths-about-crawling">https://developers.google.com/crawling/docs/myths-about-crawling</a></li>
+      </ol>
+    </section>
+
+    <section id="acknowledgments">
+      <h2>Acknowledgments</h2>
+      <p>I built this during the FlyRank ML internship. The page-level aggregates are from the Hugging Face dataset <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse"><code>FlyRank/internship-warehouse</code></a>. <a href="https://flyrank.ai">FlyRank</a> is the organisation.</p>
+      <p>I designed the study, chose the validation approach, and interpreted the results. I used DeepSeek as a notes store to keep track of my work across sessions, and Grok 4.7 to write most of the code in the notebooks and the page. I ran the code, checked the reported numbers against the saved metrics files, and take responsibility for the final content.</p>
+    </section>
+
+    <footer class="colophon">
+      <p>Published 5 October 2026 · <a href="https://www.junaidahamed.cv/experience">Junaid Ahamed’s work at FlyRank</a></p>
+      <p>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://github.com/Junaid2-7777/flyrank-machine-learning/blob/main/LICENSE">MIT</a>.</p>
+    </footer>
+  </article>
+  </main>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll(".toc a");
+      if (links.length && ("IntersectionObserver" in window)) {
+        var byId = {};
+        links.forEach(function (a) {
+          var id = (a.getAttribute("href") || "").replace("#", "");
+          if (id) byId[id] = a;
+        });
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (a) {
+              a.classList.remove("is-active");
+              a.removeAttribute("aria-current");
+            });
+            var active = byId[entry.target.id];
+            if (active) {
+              active.classList.add("is-active");
+              active.setAttribute("aria-current", "location");
+            }
+          });
+        }, { rootMargin: "-15% 0px -75% 0px", threshold: 0 });
+        Object.keys(byId).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      var button = document.getElementById("copy-bibtex");
+      var source = document.getElementById("bibtex");
+      var status = document.getElementById("copy-status");
+      if (!button || !source || !status) return;
+      function setStatus(message) {
+        status.textContent = message;
+      }
+      function selectBib() {
+        var range = document.createRange();
+        range.selectNodeContents(source);
+        var selection = window.getSelection();
+        if (!selection) return;
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      function fallbackCopy(text) {
+        selectBib();
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-999px";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(area);
+        if (!ok) selectBib();
+        return ok;
+      }
+      button.addEventListener("click", function () {
+        var text = source.textContent || "";
+        setStatus("");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            setStatus("BibTeX copied.");
+          }).catch(function () {
+            setStatus(fallbackCopy(text) ? "BibTeX copied." : "Copy failed. Select the BibTeX and copy it manually.");
+          });
+          return;
+        }
+        setStatus(fallbackCopy(text) ? "BibTeX copied." : "Copy failed. Select the BibTeX and copy it manually.");
+      });
+    })();
+  </script>
+</body>
+</html>

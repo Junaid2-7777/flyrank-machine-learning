@@ -1,0 +1,8 @@
+.vercel/
+.env*
+data/
+work/
+*.csv
+*.ipynb
+*.parquet
+*.zip
